@@ -44,6 +44,37 @@ it("discovers cached Rspack services, selects chat models and tracks native inst
   expect(runtime.isCurrent()).toBe(false);
 });
 
+it("resolves memoized App scopes while ignoring dependencies and route-local children", async () => {
+  const f = fixture();
+  const scope = f.environment.root.memoizedProps.scope;
+  const unrelated = { ...scope, get: vi.fn(() => ({ ...f.stream })) };
+  const hook = { memoizedState: [scope, [unrelated]] };
+  const root = { memoizedState: hook, child: { memoizedProps: { scope: unrelated } },
+    sibling: { memoizedState: { memoizedState: [scope, []] } } };
+  const runtime = await discoverAppChatRuntime({ ...f.environment, root });
+  expect(runtime.isCurrent()).toBe(true);
+  expect(await runtime.client.models()).toEqual({ options: [{ slug: "test" }] });
+  expect(unrelated.get).not.toHaveBeenCalled();
+  expect(f.require).not.toHaveBeenCalled();
+  expect(f.stream.startCompletionStream).not.toHaveBeenCalled();
+  f.replace();
+  expect(runtime.isCurrent()).toBe(false);
+});
+
+it("rejects distinct memoized App services and ignores arbitrary array entries", async () => {
+  const f = fixture();
+  const scope = f.environment.root.memoizedProps.scope;
+  const other = { ...scope, get: () => ({ ...f.stream }) };
+  const root = { memoizedState: { memoizedState: [scope, []] },
+    sibling: { memoizedState: { memoizedState: [other, []] } } };
+  await expect(discoverAppChatRuntime({ ...f.environment, root })).rejects.toMatchObject({ code: "APP_UNSUPPORTED" });
+  for (const value of [[scope, {}], [scope, [], []], [null, [scope]]]) {
+    await expect(discoverAppChatRuntime({ ...f.environment, root: { memoizedState: { memoizedState: value } } }))
+      .rejects.toMatchObject({ code: "APP_UNSUPPORTED" });
+  }
+  expect(f.fetch).not.toHaveBeenCalled();
+});
+
 it("rejects ambiguous runtimes and catalogs without requesting models", async () => {
   const f = fixture();
   await expect(discoverAppChatRuntime({ ...f.environment, entryUrls: [...f.environment.entryUrls, "app://-/assets/456.abcdef.js"] })).rejects.toMatchObject({ code: "APP_UNSUPPORTED" });

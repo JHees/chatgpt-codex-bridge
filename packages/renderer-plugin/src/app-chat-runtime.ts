@@ -61,6 +61,8 @@ function scopesFrom(root: unknown): Set<Scope> {
       consider(value);
       consider(object(value)?.current);
       consider(object(value)?.scope);
+      // React stores useMemo as [value, dependencies]. Only the value owns services.
+      if (Array.isArray(value) && value.length === 2 && Array.isArray(value[1])) consider(value[0]);
       hook = object(hook.next);
     }
     // Resolve through outer App scopes, not route-local descendants or a visible composer.
