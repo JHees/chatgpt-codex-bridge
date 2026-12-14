@@ -4,6 +4,13 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
+> [!IMPORTANT]
+> **Bridge maintenance is on hold as of December 14, 2026.**
+>
+> I built Bridge so ChatGPT's Pro model could review a plan before Codex implemented it. I can now use [GPT-6.3 Astra](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt) directly in Codex and ask [subagents](https://developers.openai.com/codex/subagents) to review code independently. In my day-to-day work, sending project context and test results back to Chat for another review rarely justifies the wait or the work of keeping up with changes to internal APIs.
+>
+> [Version 0.2.6](https://github.com/JHees/chatgpt-codex-bridge/releases/tag/v0.2.6) remains available. I have no plans for new features or fixes during the pause. Future Codex updates may break Bridge. I'll reconsider maintenance if Chat offers a capability that meaningfully improves development and is unavailable in Codex.
+
 ![Bridge: from plan review to implementation feedback](docs/images/cover.png)
 
 [Watch the ~9-second visual tour](docs/images/quick-tour.gif) · A slideshow of screenshots and illustrations, not a live recording.

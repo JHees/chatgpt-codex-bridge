@@ -4,6 +4,13 @@
 
 [English](README.md) · **简体中文**
 
+> [!IMPORTANT]
+> **自 2026 年 12 月 14 日起，Bridge 暂停维护。**
+>
+> 我最初开发 Bridge，是为了让 ChatGPT 的 Pro 模型评审方案，再由 Codex 动手实现。现在我可以直接在 Codex 中使用 [GPT-6.3 Astra](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt)，也可以让[子代理](https://developers.openai.com/codex/subagents)独立审查代码。日常开发中，再请 Chat 评审一轮的收益有限，既要等待回复，也要持续适配 Codex 内部接口的变化。
+>
+> [0.2.6 版](https://github.com/JHees/chatgpt-codex-bridge/releases/tag/v0.2.6) 仍可下载。暂停期间没有新功能或修复计划，Codex 更新后 Bridge 可能失效。如果将来 Chat 提供了对开发有明显帮助且 Codex 尚不具备的能力，我会重新评估是否恢复维护。
+
 ![Bridge：从方案评审到结果反馈](docs/images/cover.png)
 
 [观看约 9 秒图文演示](docs/images/quick-tour.gif) · 截图与示意图轮播，非实时操作录像。
